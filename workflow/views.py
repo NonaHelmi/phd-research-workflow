@@ -11,6 +11,7 @@ from django.views.decorators.http import require_POST
 from .models import (
     Document,
     Message,
+    Profile,
     ResearchCase,
     ResearchyarRecord,
     Stage,
@@ -30,7 +31,7 @@ def role(user):
     # group-wide access merely because is_staff=True.
     try:
         return user.profile.role
-    except (AttributeError, user._meta.get_field("profile").related_model.DoesNotExist):
+    except Profile.DoesNotExist:
         return ""
 
 
