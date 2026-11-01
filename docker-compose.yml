@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: phdworkflow
+      POSTGRES_USER: phdworkflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-password}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgres://phdworkflow:${POSTGRES_PASSWORD:-local-dev-password}@db:5432/phdworkflow
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-only-change-this-secret}
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    volumes: ["uploads:/app/private_uploads"]
+    depends_on: [db]
+volumes: {pgdata: {}, uploads: {}}
