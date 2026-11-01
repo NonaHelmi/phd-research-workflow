@@ -1,0 +1,21 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+.pytest_cache/
+.venv/
+venv/
+
+# Django
+/staticfiles/
+/private_uploads/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
