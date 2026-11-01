@@ -2,16 +2,18 @@ databases:
   - name: phd-workflow-staging-db
     databaseName: phdworkflow
     user: phdworkflow
+    region: frankfurt
     plan: free
 
 services:
   - type: web
     name: phd-workflow-staging
     runtime: docker
+    region: frankfurt
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health/
-    autoDeploy: true
+    autoDeployTrigger: checksPass
     envVars:
       - key: DATABASE_URL
         fromDatabase:
