@@ -23,7 +23,7 @@
 7. ورود کاربران: `http://localhost:8000/accounts/login/`
 
 برای اجرای آزمون‌ها در محیط Docker:
-`docker compose exec web python manage.py test workflow`
+`docker compose exec web python manage.py collectstatic --noinput && docker compose exec web python manage.py test workflow`
 
 ## آزمون خودکار
 در GitHub Actions این کنترل‌ها اجرا می‌شوند:
