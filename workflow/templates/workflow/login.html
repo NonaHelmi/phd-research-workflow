@@ -1,0 +1,1 @@
+{% extends 'workflow/base.html' %}{% block title %}ورود{% endblock %}{% block content %}<section class="panel narrow"><h1>ورود به سامانه</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary">ورود</button></form></section>{% endblock %}
