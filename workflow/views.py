@@ -213,3 +213,9 @@ def update_researchyar(request, case_id):
         )
         messages.success(request, "وضعیت ثبت شد. این ثبت به‌معنای تأیید رسمی پژوهشیار نیست.")
     return redirect("case_detail", case_id=case.id)
+
+
+def health_check(request):
+    from django.http import HttpResponse
+
+    return HttpResponse("ok", content_type="text/plain")
