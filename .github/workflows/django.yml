@@ -29,3 +29,5 @@ jobs:
         run: python manage.py collectstatic --noinput
       - name: Run workflow tests
         run: python manage.py test workflow
+      - name: Build Docker image
+        run: docker build -t phd-research-workflow:test .
