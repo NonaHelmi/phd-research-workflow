@@ -25,5 +25,7 @@ jobs:
         run: python manage.py check
       - name: Check migration consistency
         run: python manage.py makemigrations --check --dry-run
+      - name: Collect static files
+        run: python manage.py collectstatic --noinput
       - name: Run workflow tests
         run: python manage.py test workflow
